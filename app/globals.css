@@ -177,6 +177,21 @@
 }
 
 /* Reveal escalonado de las líneas del titular del hero */
+/* Respiración de Rastro. El bloque global de prefers-reduced-motion la apaga. */
+@keyframes rastro-respira {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.rastro-respira {
+  animation: rastro-respira 3.2s ease-in-out infinite;
+}
+
 @keyframes hero-line {
   from {
     opacity: 0;
