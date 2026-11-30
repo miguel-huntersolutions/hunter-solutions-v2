@@ -131,7 +131,7 @@ Revertido y confirmado el regreso a 10.000.000. Una sola edición mueve las cinc
 | PASA | `pnpm test` | 20/20 |
 | **No ejecutable** | Lighthouse móvil ≥ 90 / 95 / 95 | Lighthouse no está instalado |
 | **No ejecutable** | Contraste AA medido | Requiere herramienta de auditoría |
-| PASA | Open Sans como única fuente | Una sola familia en el árbol de la home |
+| **Cambiado a propósito** | Open Sans como única fuente | **Ya no aplica.** La temperatura cálida añade JetBrains Mono en titulares, etiquetas y cifras. Dos familias, nunca en texto corrido. Ver abajo |
 | PASA | Sin desborde horizontal en móvil | `scrollWidth === clientWidth` en 390×844 |
 
 ---
@@ -146,3 +146,26 @@ Revertido y confirmado el regreso a 10.000.000. Una sola edición mueve las cinc
 4. **Crear `/sectores/comercial` y `/sectores/agricola`.** Bloqueado por copy y dos imágenes.
 5. **Instalar Lighthouse y Playwright** si se quieren las métricas del Prompt 8.
 6. **Renombrar `components/legacy/`.** Ya solo contiene tres componentes en uso.
+
+---
+
+## Enmienda: la temperatura cálida (2026-11-30)
+
+El criterio "Open Sans es la única fuente cargada" **se retira a propósito**, no por
+descuido. La home y `/newsletter` pasan a lienzo oscuro con **JetBrains Mono** en titulares,
+etiquetas y cifras; el texto corrido sigue en Open Sans. Medido en la home: dos familias en
+el árbol, ninguna más.
+
+Las rutas frías no se tocaron. Verificado: `/servicios`, `/casos`, `/gobernanza`,
+`/privacidad`, `/terminos`, `/nosotros` y `/preguntas` siguen en fondo claro y con **cero**
+apariciones de `font-mono`.
+
+Contraste sobre el lienzo nuevo, medido en el navegador: titulares **19,3:1** y texto de
+apoyo **14,3:1** sobre `#0B0E14`. Muy por encima de AA.
+
+La altura no cambió: 6.736 px en 390×844, los mismos de antes. Sigue sin cumplir el techo
+de pantallas, que es un problema de cantidad de contenido y no de color.
+
+**Pendiente de esta fase:** `/fuerza-laboral-digital` sigue en temperatura fría. Entraba en
+el plan de la fase 3 y se deja fuera a propósito, para no convertir una página que no
+revisé en el mismo cambio que las dos que sí.

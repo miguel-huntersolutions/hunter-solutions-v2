@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Open_Sans } from 'next/font/google'
+import { JetBrains_Mono, Open_Sans } from 'next/font/google'
 import { SITE_URL } from '@/lib/seo'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
@@ -11,6 +11,19 @@ import './globals.css'
 const openSans = Open_Sans({
   subsets: ['latin'],
   variable: '--font-open-sans',
+  display: 'swap',
+})
+
+/**
+ * Segunda familia, deliberada. El criterio del P8 decía "Open Sans es la única
+ * fuente cargada"; esta temperatura lo cambia a propósito y el P8 queda
+ * actualizado. Solo pesa en titulares, etiquetas y cifras, nunca en texto
+ * corrido, y con el subconjunto latino.
+ */
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  variable: '--font-jetbrains',
   display: 'swap',
 })
 
@@ -49,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es-CO" className={`${openSans.variable} bg-bg`}>
+    <html lang="es-CO" className={`${openSans.variable} ${jetbrainsMono.variable} bg-bg`}>
       <body className="antialiased font-sans">
         <a
           href="#contenido"

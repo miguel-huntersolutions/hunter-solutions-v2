@@ -17,7 +17,7 @@ export function DiagnosticoBlock() {
       eyebrow="Pruébelo ahora"
       title="No lea sobre nuestra IA. Pruébela."
       intro="Cuéntele su reto operativo. Le dice por dónde empezar, qué capacidad aplica y en qué nivel de inversión queda. Sin registrarse."
-      tone="white"
+      tone="noche"
     >
       <div className="mx-auto w-full max-w-[860px]">
         <AgentPanel
@@ -29,7 +29,7 @@ export function DiagnosticoBlock() {
             "Recibimos cientos de hojas de vida y no alcanzamos a leerlas.",
             "Buscar una cláusula en nuestros contratos toma horas.",
           ]}
-          tone="light"
+          tone="dark"
         />
       </div>
     </Section>

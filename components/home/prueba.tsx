@@ -17,41 +17,41 @@ export function Prueba() {
   )
 
   return (
-    <Section id="prueba" eyebrow="Ya está funcionando" title="Tres pruebas, sin cifras infladas." tone="bg">
+    <Section id="prueba" eyebrow="Ya está funcionando" title="Tres pruebas, sin cifras infladas." tone="noche">
       <div className="grid gap-3 md:grid-cols-3">
         {casos.map((c) => (
-          <article key={c.slug} className="flex flex-col gap-2 border border-line bg-white p-4">
-            <p className="text-caption font-semibold uppercase tracking-wide text-teal-dark">
+          <article key={c.slug} className="flex flex-col gap-2 border border-noche-linea bg-ink p-4">
+            <p className="text-caption font-mono font-bold uppercase tracking-wide text-teal-claro">
               {c.sector}
             </p>
-            <h3 className="text-h3 font-bold text-navy text-balance">{c.titulo}</h3>
-            <p className="text-body leading-relaxed text-ink">{c.resultado.texto}</p>
+            <h3 className="text-h3 font-bold text-white text-balance">{c.titulo}</h3>
+            <p className="text-body leading-relaxed text-line">{c.resultado.texto}</p>
             <p className="text-caption leading-relaxed text-slate">{c.resultado.encuadre}</p>
             <Link
               href={`/casos/${c.slug}`}
-              className="mt-auto pt-2 text-caption font-semibold uppercase tracking-wide text-teal-dark hover:text-navy"
+              className="mt-auto pt-2 text-caption font-semibold uppercase tracking-wide text-teal-claro hover:text-white"
             >
               Ver caso
             </Link>
           </article>
         ))}
 
-        <article className="flex flex-col gap-2 border border-line bg-white p-4">
-          <p className="text-caption font-semibold uppercase tracking-wide text-teal-dark">
+        <article className="flex flex-col gap-2 border border-noche-linea bg-ink p-4">
+          <p className="text-caption font-mono font-bold uppercase tracking-wide text-teal-claro">
             {pruebaPropia.sector}
           </p>
-          <h3 className="text-h3 font-bold text-navy text-balance">{pruebaPropia.titulo}</h3>
-          <p className="text-body leading-relaxed text-ink">{pruebaPropia.texto}</p>
+          <h3 className="text-h3 font-bold text-white text-balance">{pruebaPropia.titulo}</h3>
+          <p className="text-body leading-relaxed text-line">{pruebaPropia.texto}</p>
           <p className="text-caption leading-relaxed text-slate">{pruebaPropia.nota}</p>
         </article>
       </div>
 
       <div className="mt-6 flex flex-col gap-3">
-        <p className="max-w-[64ch] text-body leading-relaxed text-ink">
+        <p className="max-w-[64ch] text-body leading-relaxed text-line">
           {lineaConfianza.texto}{" "}
           <Link
             href={lineaConfianza.enlaceHref}
-            className="font-semibold text-teal-dark underline decoration-line underline-offset-2 hover:text-navy"
+            className="font-semibold text-teal-claro underline decoration-noche-linea underline-offset-2 hover:text-white"
           >
             {lineaConfianza.enlaceTexto}
           </Link>
@@ -60,7 +60,7 @@ export function Prueba() {
         <p className="text-caption text-slate">
           <Link
             href="/servicios#niveles"
-            className="underline decoration-line underline-offset-2 hover:text-teal"
+            className="underline decoration-noche-linea underline-offset-2 hover:text-teal-claro"
           >
             Precios publicados por nivel.
           </Link>
@@ -68,7 +68,7 @@ export function Prueba() {
 
         <Link
           href="#contacto"
-          className="mt-2 inline-flex min-h-[48px] w-fit items-center bg-navy px-5 py-3 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          className="mt-2 inline-flex min-h-[48px] w-fit items-center bg-teal px-5 py-3 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-claro"
         >
           Agendar diagnóstico de 30 minutos, sin costo
         </Link>

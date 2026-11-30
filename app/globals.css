@@ -20,6 +20,12 @@
   --color-line: #d9dee5;
   --color-bg: #f5f7f9;
   --color-white: #ffffff;
+
+  /* Temperatura cálida: el lienzo oscuro de las superficies donde se convence.
+     noche es el fondo, ink hace de tarjeta y noche-linea de borde. */
+  --color-noche: #0b0e14;
+  --color-noche-linea: #273451;
+  --color-teal-claro: #63c8a6;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -51,6 +57,8 @@
 
   /* Tipografía única: Open Sans */
   --font-*: initial;
+  /* Mono solo para titulares y datos; el texto corrido sigue en Open Sans */
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Arial, sans-serif;
 
