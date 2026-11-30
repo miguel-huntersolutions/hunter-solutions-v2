@@ -110,6 +110,57 @@ const SPRITES = {
   ],
 } as const
 
+/**
+ * Versión compacta, 8 por 8, para cuando no hay sitio: la cabecera del panel del
+ * agente usa 24px y el sprite de 16 se deshace muy por debajo de eso.
+ *
+ * No es el de 16 reducido. Pierde el contorno a propósito: sobre navy el ink es
+ * más oscuro que el fondo y la silueta desaparece, así que aquí la forma la
+ * define el pelaje. Los ojos van en blanco, que es lo único que se lee a 3px.
+ */
+const COMPACTO = {
+  reposo: [
+    "ff....ff",
+    "ffffffff",
+    "fkffffkf",
+    "ffffffff",
+    "ffnnnnff",
+    "ffffffff",
+    "tttttttt",
+    ".tttttt.",
+  ],
+  atento: [
+    "ff....ff",
+    "ffffffff",
+    "fwffffwf",
+    "ffffffff",
+    "ffnnnnff",
+    "ffffffff",
+    "tttttttt",
+    ".tttttt.",
+  ],
+  alerta: [
+    "ff....ff",
+    "ffffffff",
+    "ftfffftf",
+    "ffffffff",
+    "ffnnnnff",
+    "ffffffff",
+    "tttttttt",
+    ".tttttt.",
+  ],
+  hablando: [
+    "ff....ff",
+    "ffffffff",
+    "fwffffwf",
+    "ffffffff",
+    "ffnnnnff",
+    "ffkkkkff",
+    "tttttttt",
+    ".tttttt.",
+  ],
+} as const
+
 export type RastroEstado = keyof typeof SPRITES
 
 const ETIQUETAS: Record<RastroEstado, string> = {
@@ -123,13 +174,22 @@ type RastroProps = {
   estado?: RastroEstado
   /** Lado de cada píxel, en píxeles de pantalla. 4 da un sprite de 64. */
   px?: number
+  /** true usa la rejilla de 8, la única que se lee por debajo de 64px. */
+  compacto?: boolean
   /** true cuando va junto a un texto que ya dice lo mismo. */
   decorativo?: boolean
   className?: string
 }
 
-export function Rastro({ estado = "atento", px = 4, decorativo = false, className }: RastroProps) {
-  const filas = SPRITES[estado]
+export function Rastro({
+  estado = "atento",
+  px = 4,
+  compacto = false,
+  decorativo = false,
+  className,
+}: RastroProps) {
+  const filas: readonly string[] = compacto ? COMPACTO[estado] : SPRITES[estado]
+  const lado = filas[0].length
   const alto = filas.length
 
   const celdas: { x: number; y: number; fill: string }[] = []
@@ -143,9 +203,9 @@ export function Rastro({ estado = "atento", px = 4, decorativo = false, classNam
 
   return (
     <svg
-      width={16 * px}
+      width={lado * px}
       height={alto * px}
-      viewBox={`0 0 16 ${alto}`}
+      viewBox={`0 0 ${lado} ${alto}`}
       shapeRendering="crispEdges"
       className={className}
       {...(decorativo

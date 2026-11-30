@@ -110,9 +110,18 @@ export default function DesignSystemPage() {
                 ))}
               </div>
               <p className="text-caption leading-relaxed text-line">
-                Para la franja lateral, que necesita 32px, hace falta un sprite aparte de 8 por 8
-                con menos detalle. No se escala este. Queda para la fase 2.
+                Por eso existe la versión compacta, en rejilla de 8. No es esta reducida: pierde el
+                contorno a propósito, porque sobre navy el ink es más oscuro que el fondo. Es la que
+                va en la cabecera del panel del agente, a 24px.
               </p>
+              <div className="flex flex-wrap items-end gap-4 pt-1">
+                {RASTRO_ESTADOS.map((estado) => (
+                  <div key={estado} className="flex flex-col items-center gap-1">
+                    <Rastro estado={estado} px={3} compacto decorativo />
+                    <span className="text-[11px] text-slate">{estado}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="flex flex-col gap-2 border border-line bg-white p-3">
