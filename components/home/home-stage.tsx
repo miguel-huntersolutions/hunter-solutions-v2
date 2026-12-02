@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Logo } from "@/components/brand/logo"
+import { FondoPixel } from "@/components/home/fondo-pixel"
 import { RastroChat } from "@/components/home/rastro-chat"
 import { homeCopy, type HomeLocale } from "@/content/home"
 
@@ -16,6 +17,7 @@ export function HomeStage({ locale }: { locale: HomeLocale }) {
 
   return (
     <div lang={t.htmlLang} className="flex h-svh flex-col overflow-hidden bg-noche text-white">
+      <FondoPixel />
       <a
         href={`#rastro-${locale}`}
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-teal focus:px-2 focus:py-1 focus:text-white"
@@ -23,7 +25,7 @@ export function HomeStage({ locale }: { locale: HomeLocale }) {
         {t.saltar}
       </a>
 
-      <header className="entra flex w-full shrink-0 items-center justify-between px-2 py-2 md:px-4">
+      <header className="entra relative z-10 flex w-full shrink-0 items-center justify-between px-2 py-2 md:px-4">
         <span translate="no">
           <Logo variant="negativo" height={32} />
         </span>
@@ -46,7 +48,7 @@ export function HomeStage({ locale }: { locale: HomeLocale }) {
         </div>
       </header>
 
-      <main id="contenido" className="flex min-h-0 flex-1 flex-col">
+      <main id="contenido" className="relative z-10 flex min-h-0 flex-1 flex-col">
         <RastroChat t={t} locale={locale} />
       </main>
     </div>
