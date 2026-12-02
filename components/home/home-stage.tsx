@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/brand/logo"
 import { RastroChat } from "@/components/home/rastro-chat"
+import { PATIO_ID } from "@/components/home/rastro-libre"
 import { homeCopy, type HomeLocale } from "@/content/home"
 
 const retraso = (s: number) => ({ "--retraso": `${s}s` }) as React.CSSProperties
@@ -102,7 +103,7 @@ export function HomeStage({ locale }: { locale: HomeLocale }) {
             <RastroChat copy={t.chat} locale={locale} />
           </section>
 
-          <div className="lg:col-span-5 lg:row-start-2 lg:self-start">
+          <div className="flex flex-col gap-4 lg:col-span-5 lg:row-start-2">
             <Link
               href={t.cta.href}
               hrefLang={locale === "en" ? "es" : undefined}
@@ -111,6 +112,8 @@ export function HomeStage({ locale }: { locale: HomeLocale }) {
             >
               {t.cta.label}
             </Link>
+            {/* El patio: el hueco donde pasea Rastro en escritorio. Vacío a propósito. */}
+            <div id={PATIO_ID} aria-hidden className="hidden min-h-[120px] flex-1 lg:block" />
           </div>
         </div>
       </main>

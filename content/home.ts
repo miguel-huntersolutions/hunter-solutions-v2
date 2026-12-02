@@ -31,6 +31,7 @@ export type HomeCopy = {
     errorLink: string
     aviso: string
     avisoLink: string
+    rastro: { jugar: string; dejarJugar: string; buscando: string; encontrado: string }
   }
   legal: readonly { href: string; label: string }[]
   notaIdioma?: string
@@ -70,6 +71,12 @@ export const homeCopy: Record<HomeLocale, HomeCopy> = {
       errorLink: "Agende 30 minutos y el equipo le responde en persona.",
       aviso: "Respuestas generadas con IA; pueden contener errores. No incluya datos personales.",
       avisoLink: "Cómo usamos la IA",
+      rastro: {
+        jugar: "Jugar con Rastro: persigue el puntero",
+        dejarJugar: "Dejar de jugar con Rastro",
+        buscando: "Buscando…",
+        encontrado: "¡Lo encontré!",
+      },
     },
     legal: [
       { href: "/privacidad", label: "Privacidad" },
@@ -114,6 +121,12 @@ export const homeCopy: Record<HomeLocale, HomeCopy> = {
       errorLink: "Book 30 minutes and the team will answer in person.",
       aviso: "AI-generated answers; they may contain mistakes. Do not include personal data.",
       avisoLink: "How we use AI",
+      rastro: {
+        jugar: "Play with Rastro: it chases the pointer",
+        dejarJugar: "Stop playing with Rastro",
+        buscando: "Sniffing around…",
+        encontrado: "Found it!",
+      },
     },
     legal: [
       { href: "/privacidad", label: "Privacy" },

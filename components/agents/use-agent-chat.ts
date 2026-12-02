@@ -22,9 +22,10 @@ export function useAgentChat(endpoint: string, locale: "es" | "en" = "es") {
   const last = messages[messages.length - 1]
   const lastAssistantMessage = last?.role === "assistant" ? last.content : ""
 
-  async function send(text: string) {
+  /** Devuelve cómo terminó: "ok", "error" o "omitido" si no se envió nada. */
+  async function send(text: string): Promise<"ok" | "error" | "omitido"> {
     const content = text.trim()
-    if (!content || status === "loading") return false
+    if (!content || status === "loading") return "omitido"
     const next: AgentMessage[] = [...messages, { role: "user", content }]
     setMessages(next)
     setStatus("loading")
@@ -54,8 +55,9 @@ export function useAgentChat(endpoint: string, locale: "es" | "en" = "es") {
     } catch {
       setMessages(next)
       setStatus("error")
+      return "error"
     }
-    return true
+    return "ok"
   }
 
   return { messages, status, send, lastAssistantMessage, scrollRef }

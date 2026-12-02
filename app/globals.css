@@ -214,6 +214,55 @@
   animation: rastro-pixel 0.12s steps(1, end) both;
 }
 
+/* Rastro suelto: camina a saltitos, olfatea en el chat y salta al encontrar. */
+@keyframes rastro-camina {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.rastro-camina {
+  animation: rastro-camina 0.32s steps(2, jump-none) infinite;
+}
+
+@keyframes rastro-olfatea {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px) translateY(2px);
+  }
+  75% {
+    transform: translateX(4px) translateY(2px);
+  }
+}
+
+.rastro-olfatea {
+  animation: rastro-olfatea 0.5s steps(4, jump-none) infinite;
+}
+
+@keyframes rastro-salta {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-28px);
+  }
+  60% {
+    transform: translateY(-28px);
+  }
+}
+
+.rastro-salta {
+  animation: rastro-salta 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Cursor de bloque tras la frase de la home. */
 @keyframes cursor-parpadeo {
   0%,

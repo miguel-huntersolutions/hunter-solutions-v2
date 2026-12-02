@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowUp } from "lucide-react"
 import { Rastro, type RastroEstado } from "@/components/brand/rastro"
 import { useAgentChat } from "@/components/agents/use-agent-chat"
+import { NIDO_ID, RastroLibre, useRastroLibre, type RastroLibreHandle } from "@/components/home/rastro-libre"
 import type { HomeCopy, HomeLocale } from "@/content/home"
 
 /**
@@ -21,6 +22,9 @@ export function RastroChat({ copy, locale }: { copy: HomeCopy["chat"]; locale: H
   const [enfocado, setEnfocado] = useState(false)
   const [encendiendo, setEncendiendo] = useState(true)
   const [boca, setBoca] = useState(false)
+  const rastro = useRef<RastroLibreHandle>(null)
+  const [saltos, setSaltos] = useState(0)
+  const libre = useRastroLibre()
   const { messages, status, send, lastAssistantMessage, scrollRef } = useAgentChat(
     "/api/agents/diagnostico",
     locale,
@@ -56,10 +60,12 @@ export function RastroChat({ copy, locale }: { copy: HomeCopy["chat"]; locale: H
           ? "reposo"
           : "atento"
 
-  function enviar(texto: string) {
+  async function enviar(texto: string) {
     if (!texto.trim() || status === "loading") return
     setInput("")
-    void send(texto)
+    rastro.current?.preguntar()
+    const resultado = await send(texto)
+    if (resultado !== "omitido") rastro.current?.terminar(resultado)
   }
 
   const ultimo = messages[messages.length - 1]
@@ -68,13 +74,32 @@ export function RastroChat({ copy, locale }: { copy: HomeCopy["chat"]; locale: H
   return (
     <div className="flex flex-col">
       <div className="entra flex items-end gap-2" style={{ "--retraso": "0.15s" } as React.CSSProperties}>
-        <Rastro
-          estado={estado}
-          px={9}
-          decorativo
-          entrada={encendiendo}
-          className={estado === "reposo" ? "rastro-respira shrink-0" : "shrink-0"}
-        />
+        {/* El nido: el sitio de Rastro en el chat. Con Rastro suelto queda vacío
+            y él vuelve aquí a buscar cada vez que alguien pregunta. Quieto
+            (teléfono o movimiento reducido), vive aquí y al tocarlo salta. */}
+        <div id={NIDO_ID} className="h-[144px] w-[144px] shrink-0">
+          {!libre && (
+            <button
+              type="button"
+              aria-label={copy.rastro.jugar}
+              onClick={() => setSaltos((n) => n + 1)}
+              className="block touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-claro"
+            >
+              <span key={saltos} className={`block ${saltos > 0 ? "rastro-salta" : ""}`}>
+                <Rastro
+                  estado={estado}
+                  px={9}
+                  decorativo
+                  entrada={encendiendo}
+                  className={estado === "reposo" ? "rastro-respira" : undefined}
+                />
+              </span>
+            </button>
+          )}
+        </div>
+        {libre && (
+          <RastroLibre ref={rastro} textos={copy.rastro} />
+        )}
         <h2 className="pb-1 text-body font-semibold text-white text-balance">{copy.titulo}</h2>
       </div>
 
@@ -93,7 +118,7 @@ export function RastroChat({ copy, locale }: { copy: HomeCopy["chat"]; locale: H
                 <button
                   key={s}
                   type="button"
-                  onClick={() => enviar(s)}
+                  onClick={() => void enviar(s)}
                   className="touch-manipulation bg-noche-linea/50 px-2 py-1 text-left text-body text-white transition-colors hover:bg-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-claro active:translate-y-px"
                 >
                   {s}
@@ -146,7 +171,7 @@ export function RastroChat({ copy, locale }: { copy: HomeCopy["chat"]; locale: H
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            enviar(input)
+            void enviar(input)
           }}
           className="flex items-center gap-1 bg-noche-linea/40 p-1 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal-claro"
         >
@@ -157,7 +182,10 @@ export function RastroChat({ copy, locale }: { copy: HomeCopy["chat"]; locale: H
             id={`rastro-${locale}`}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onFocus={() => setEnfocado(true)}
+            onFocus={() => {
+              setEnfocado(true)
+              rastro.current?.enfocar()
+            }}
             onBlur={() => setEnfocado(false)}
             placeholder={copy.placeholder}
             name="mensaje"
