@@ -89,13 +89,13 @@ export const homeCopy: Record<HomeLocale, HomeCopy> = {
       },
     },
     metadata: {
-      title: "Hunter Solutions Tech | Personas IA que trabajan con su equipo",
+      title: "Hunter Solutions Tech | Fuerza laboral IA que trabaja con su equipo",
       description: positioning.apoyo,
     },
   },
   en: {
     htmlLang: "en",
-    h1Lineas: ["AI Personas that work", "alongside your team."],
+    h1Lineas: ["An AI workforce that", "works with your team."],
     apoyo:
       "That is how a digital workforce is built: agents that connect to your systems and, supervised by your people, do the work nobody in your company is doing today.",
     idioma: {
@@ -143,7 +143,7 @@ export const homeCopy: Record<HomeLocale, HomeCopy> = {
       },
     },
     metadata: {
-      title: "Hunter Solutions Tech | AI Personas that work alongside your team",
+      title: "Hunter Solutions Tech | An AI workforce that works with your team",
       description:
         "That is how a digital workforce is built: agents that connect to your systems and do the work nobody in your company is doing today. AI-native consultancy in Colombia.",
     },
