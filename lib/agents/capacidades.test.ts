@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { capacidades, services } from "@/content"
+import { capacidades, formatLevelRange, services } from "@/content"
 import { buildAgentCorpus } from "./corpus"
 import { roleFor } from "./roles"
 
@@ -53,6 +53,25 @@ describe("el agente recibe la tabla", () => {
       expect(linea).toContain(servicioPorId.get(c.entrada)!.nombre)
       for (const p of c.productivo) expect(linea).toContain(servicioPorId.get(p.servicio)!.nombre)
     }
+  })
+
+  it("la tabla del corpus trae el rango publicado de cada servicio", () => {
+    for (const c of capacidades) {
+      const linea = corpus.split("\n").find((l) => l.includes(c.nombre))!
+      expect(linea).toContain(formatLevelRange(servicioPorId.get(c.entrada)!.nivel))
+    }
+  })
+
+  it("en inglés el rol da el nombre fijo de cada capacidad", () => {
+    const rol = roleFor("diagnostico", "en")!
+    for (const c of capacidades) expect(rol).toContain(`${c.nombreEn} (${c.nombre})`)
+  })
+
+  it("el rol pide prosa corrida, sin numerar los puntos, y siempre el rango", () => {
+    const rol = roleFor("diagnostico", "es")!
+    expect(rol).not.toMatch(/\(\d\)/)
+    expect(rol).toContain("sin numerarlos")
+    expect(rol).toContain("SIEMPRE su rango publicado")
   })
 
   it("el rol de diagnóstico lista todas y obliga a usar el servicio de la tabla", () => {

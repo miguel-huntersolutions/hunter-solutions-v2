@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { levels } from "@/content"
-import { safeFallback, stripMarkdown, validateAgentOutput } from "./guardrails"
+import { faltaRango, safeFallback, stripMarkdown, validateAgentOutput } from "./guardrails"
 import { CIERRE_DIAGNOSTICO } from "./roles"
 
 /**
@@ -180,5 +180,19 @@ describe("stripMarkdown", () => {
   it("no altera un texto que ya viene en plano", () => {
     const plano = "Agende la sesión de diagnóstico de 30 minutos sin costo."
     expect(stripMarkdown(plano)).toBe(plano)
+  })
+})
+
+describe("faltaRango", () => {
+  // El Agente de Diagnóstico debe dar siempre el rango publicado del servicio.
+  // En producción lo omitía en tres de cada cuatro respuestas.
+  it("detecta una respuesta sin rango", () => {
+    expect(faltaRango("La capacidad es Agente de Cobranza. El servicio es la Prueba de concepto de agente (Nivel 1).")).toBe(true)
+  })
+
+  it("acepta el rango en pesos, en COP o en millones, en los dos idiomas", () => {
+    expect(faltaRango("Nivel 1: $1.000.000 COP a $10.000.000 COP, sin IVA.")).toBe(false)
+    expect(faltaRango("Level 1 ranges from COP 1,000,000 to COP 10,000,000 before VAT.")).toBe(false)
+    expect(faltaRango("Desde $50.000.000 COP sin IVA.")).toBe(false)
   })
 })
