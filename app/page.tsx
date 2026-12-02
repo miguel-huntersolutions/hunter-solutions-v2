@@ -1,32 +1,35 @@
-import type { Metadata } from "next"
-import { positioning } from "@/content"
-import { Hero } from "@/components/home/hero"
-import { DiagnosticoBlock } from "@/components/home/diagnostico-block"
-import { Prueba } from "@/components/home/prueba"
-import { Contact } from "@/components/home/contact"
+import type { Metadata, Viewport } from "next"
+import { homeCopy } from "@/content/home"
+import { HomeStage } from "@/components/home/home-stage"
 import { FaqJsonLd } from "@/components/seo/faq-jsonld"
 
-// og:title es el mismo H1 del hero, leído del content model. No se duplica.
+const t = homeCopy.es
+
+// og:title es la misma frase del H1, leída del content model. No se duplica.
+// La home es lienzo noche: barra del navegador y controles nativos en oscuro.
+export const viewport: Viewport = { themeColor: "#0b0e14", colorScheme: "dark" }
+
 export const metadata: Metadata = {
-  openGraph: {
-    title: positioning.h1,
+  title: { absolute: t.metadata.title },
+  description: t.metadata.description,
+  alternates: {
+    canonical: "/",
+    languages: { "es-CO": "/", en: "/en", "x-default": "/" },
+    types: { "text/markdown": "/llm" },
   },
+  openGraph: { title: t.h1Lineas.join(" "), description: t.metadata.description },
 }
 
 /**
- * Home de cuatro bloques (Prompt 1 del backlog del landing minimalista).
+ * Home: una sola pantalla con la frase de Hunter, Rastro y el chat.
  *
- * Las once secciones que salieron viven en components/legacy/ sin modificar y se
- * reubican en el Prompt 6. FaqJsonLd se conserva a propósito: alimenta a los
- * buscadores aunque el bloque de preguntas ya no se vea aquí.
+ * El formulario y las pruebas que vivían aquí están en /contacto. FaqJsonLd se
+ * conserva a propósito: alimenta a los buscadores aunque las preguntas no se vean.
  */
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <DiagnosticoBlock />
-      <Prueba />
-      <Contact />
+      <HomeStage locale="es" />
       <FaqJsonLd />
     </>
   )

@@ -178,6 +178,8 @@ type RastroProps = {
   compacto?: boolean
   /** true cuando va junto a un texto que ya dice lo mismo. */
   decorativo?: boolean
+  /** true dibuja el sprite fila por fila, como un monitor de 8 bits al encender. */
+  entrada?: boolean
   className?: string
 }
 
@@ -186,6 +188,7 @@ export function Rastro({
   px = 4,
   compacto = false,
   decorativo = false,
+  entrada = false,
   className,
 }: RastroProps) {
   const filas: readonly string[] = compacto ? COMPACTO[estado] : SPRITES[estado]
@@ -213,7 +216,17 @@ export function Rastro({
         : { role: "img" as const, "aria-label": ETIQUETAS[estado] })}
     >
       {celdas.map((c) => (
-        <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width={1} height={1} fill={c.fill} />
+        <rect
+          key={`${c.x}-${c.y}`}
+          x={c.x}
+          y={c.y}
+          width={1}
+          height={1}
+          fill={c.fill}
+          {...(entrada
+            ? { className: "rastro-pixel", style: { animationDelay: `${c.y * 45 + c.x * 6}ms` } }
+            : {})}
+        />
       ))}
     </svg>
   )

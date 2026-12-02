@@ -1,6 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
+import { usePathname } from "next/navigation"
 
 const STORAGE_KEY = "hst-cookie-notice-v1"
 
@@ -31,7 +32,28 @@ function isAcknowledgedOnServer(): boolean {
   return true
 }
 
+// /en es la única página en inglés; el aviso la acompaña en su idioma.
+const TEXTOS = {
+  es: {
+    region: "Aviso de privacidad",
+    antes:
+      "Este sitio usa analítica anónima de Vercel (sin cookies de seguimiento) para entender el uso de la página. Los datos que envíes en formularios o a los agentes se tratan según la",
+    enlace: "política de privacidad",
+    despues: "(Ley 1581 de 2012).",
+    boton: "Entendido",
+  },
+  en: {
+    region: "Privacy notice",
+    antes:
+      "This site uses anonymous Vercel analytics (no tracking cookies) to understand how the page is used. Anything you send through forms or to the agents is handled under our",
+    enlace: "privacy policy",
+    despues: "(Colombian Law 1581 of 2012, in Spanish).",
+    boton: "Got it",
+  },
+} as const
+
 export function CookieNotice() {
+  const t = TEXTOS[usePathname() === "/en" ? "en" : "es"]
   const acknowledged = useSyncExternalStore(subscribe, isAcknowledged, isAcknowledgedOnServer)
 
   function acknowledge() {
@@ -48,24 +70,23 @@ export function CookieNotice() {
   return (
     <div
       role="region"
-      aria-label="Aviso de privacidad"
+      aria-label={t.region}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-navy px-4 py-3 text-white"
     >
       <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 md:flex-row md:items-center">
         <p className="text-caption leading-relaxed">
-          Este sitio usa analítica anónima de Vercel (sin cookies de seguimiento) para entender el
-          uso de la página. Los datos que envíes en formularios o a los agentes se tratan según la{" "}
+          {t.antes}{" "}
           <a href="/privacidad" className="underline">
-            política de privacidad
+            {t.enlace}
           </a>{" "}
-          (Ley 1581 de 2012).
+          {t.despues}
         </p>
         <button
           type="button"
           onClick={acknowledge}
           className="shrink-0 border border-white px-4 py-1.5 text-caption font-semibold uppercase tracking-wide text-white hover:bg-white hover:text-navy"
         >
-          Entendido
+          {t.boton}
         </button>
       </div>
     </div>

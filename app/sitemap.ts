@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     "",
+    "/en",
+    "/contacto",
     "/fuerza-laboral-digital",
     "/recursos",
     "/newsletter",

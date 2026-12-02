@@ -15,13 +15,14 @@ import type {
 export const sectors: string[] = ["Salud", "Alimentos", "Legal", "Comercial", "Agrícola"]
 
 export const positioning: Positioning = {
-  // El titular habla de trabajo y de plata, no de tecnología. Vive aquí una sola
-  // vez: lo leen el hero, la metadata de la home, la imagen OG, llms.txt y el
-  // corpus de los agentes. El validador impide que vuelva a hablar de IA.
-  h1: "Hay trabajo en su empresa que hoy nadie hace. Nosotros lo hacemos.",
-  h1Lineas: ["Hay trabajo en su empresa que hoy nadie hace.", "Nosotros lo hacemos."],
+  // La frase de entrada de la home (diciembre 2026): Hunter presenta sus
+  // Personas IA y el apoyo nombra la fuerza laboral digital que forman. Vive
+  // aquí una sola vez: la leen la home, la metadata, la imagen OG, llms.txt y
+  // el corpus de los agentes. La versión en inglés está en content/home.ts.
+  h1: "Personas IA que trabajan con su equipo.",
+  h1Lineas: ["Personas IA que", "trabajan con su equipo."],
   apoyo:
-    "Cobranza que no se persigue, documentos que no se revisan, clientes que no reciben respuesta a tiempo. Construimos capacidades digitales que se conectan a sus sistemas y ejecutan ese trabajo, con supervisión de su equipo.",
+    "Así se arma una fuerza laboral digital: agentes que se conectan a sus sistemas y hacen, con supervisión de su gente, el trabajo que hoy nadie hace en su empresa.",
   invitacion: "Cuéntele su reto al Agente de Diagnóstico y sepa por dónde empezar.",
   nuevosTitulo: "Nuevos como marca, no en oficio",
   nuevosArgumento:
