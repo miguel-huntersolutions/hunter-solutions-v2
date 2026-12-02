@@ -29,8 +29,8 @@ describe("buildSystemPrompt", () => {
 
 describe("roleFor", () => {
   it("el Agente de Diagnóstico cierra con la frase del idioma pedido", () => {
-    expect(roleFor("diagnostico", "es")).toContain("agende 30 minutos sin costo en huntersolutions.tech/contacto")
-    expect(roleFor("diagnostico", "en")).toContain("book a free 30-minute session at huntersolutions.tech/contacto")
+    expect(roleFor("diagnostico", "es")).toContain("escriba «agendar» y le tomo los datos")
+    expect(roleFor("diagnostico", "en")).toContain("type \"book\" and I'll take your details")
   })
 
   it("devuelve null para un agente que no existe", () => {

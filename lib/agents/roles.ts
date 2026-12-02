@@ -8,8 +8,8 @@ import type { AgentLocale } from "./runtime"
  * no lo que lee el visitante); lo que cambia es la frase literal de cierre.
  */
 export const CIERRE_DIAGNOSTICO: Record<AgentLocale, string> = {
-  es: "Si quiere que lo revisemos con su caso real, agende 30 minutos sin costo en huntersolutions.tech/contacto.",
-  en: "If you'd like us to look at your real case, book a free 30-minute session at huntersolutions.tech/contacto.",
+  es: "Si quiere que lo revisemos con su caso real, escriba «agendar» y le tomo los datos para que el equipo lo contacte y agenden 30 minutos sin costo.",
+  en: "If you'd like us to look at your real case, type \"book\" and I'll take your details so the team can reach you for a free 30-minute session.",
 }
 
 const ROLES: Record<string, string> = {

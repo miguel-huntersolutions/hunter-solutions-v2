@@ -53,7 +53,10 @@ const TEXTOS = {
 } as const
 
 export function CookieNotice() {
-  const t = TEXTOS[usePathname() === "/en" ? "en" : "es"]
+  const ruta = usePathname()
+  const t = TEXTOS[ruta === "/en" ? "en" : "es"]
+  // En la home el prompt vive abajo: el aviso sube para no taparlo.
+  const enHome = ruta === "/" || ruta === "/en"
   const acknowledged = useSyncExternalStore(subscribe, isAcknowledged, isAcknowledgedOnServer)
 
   function acknowledge() {
@@ -71,7 +74,7 @@ export function CookieNotice() {
     <div
       role="region"
       aria-label={t.region}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-navy px-4 py-3 text-white"
+      className={`fixed inset-x-0 z-50 border-line bg-navy px-4 py-3 text-white ${enHome ? "top-0 border-b" : "bottom-0 border-t"}`}
     >
       <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 md:flex-row md:items-center">
         <p className="text-caption leading-relaxed">

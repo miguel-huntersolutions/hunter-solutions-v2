@@ -107,10 +107,10 @@ export function correctiveInstruction(violations: GuardrailViolation[]): string 
 }
 
 export const SAFE_FALLBACK =
-  "Prefiero no improvisar una respuesta sobre eso. Lo que sí puedo decirle con certeza está publicado en la página: el catálogo de servicios por niveles con sus rangos de referencia, la metodología de cuatro etapas y la gobernanza completa. Si quiere una lectura seria de su caso, agende la sesión de diagnóstico de 30 minutos sin costo en la sección de contacto."
+  "Prefiero no improvisar una respuesta sobre eso. Lo que sí puedo decirle con certeza está publicado en la página: el catálogo de servicios por niveles con sus rangos de referencia, la metodología de cuatro etapas y la gobernanza completa. Si quiere una lectura seria de su caso, escriba «agendar» en el chat de la página de inicio y Rastro le toma los datos para la sesión de diagnóstico de 30 minutos sin costo."
 
 export const SAFE_FALLBACK_EN =
-  "I'd rather not guess on that one. What I can tell you for certain is published on this site: the service catalog by level with its reference ranges, the four-stage methodology and the full governance framework. If you want a serious read of your case, book the free 30-minute diagnostic session at huntersolutions.tech/contacto."
+  "I'd rather not guess on that one. What I can tell you for certain is published on this site: the service catalog by level with its reference ranges, the four-stage methodology and the full governance framework. If you want a serious read of your case, type \"book\" in the chat on the home page and Rastro will take your details for the free 30-minute diagnostic session."
 
 export function safeFallback(locale: AgentLocale): string {
   return locale === "en" ? SAFE_FALLBACK_EN : SAFE_FALLBACK

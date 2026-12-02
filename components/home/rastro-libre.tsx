@@ -32,7 +32,7 @@ const ESCALA_FUERA = 0.62
 type Modo = "nido" | "paseo" | "juego" | "busca"
 type Punto = { x: number; y: number }
 
-const CONSULTA = "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+const CONSULTA = "(min-width: 1280px) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
 
 function suscribir(cb: () => void) {
   const mq = window.matchMedia(CONSULTA)
@@ -73,9 +73,11 @@ function puntoPatio(): Punto | null {
 
 /** Lo que el chat le avisa a Rastro. */
 export type RastroLibreHandle = {
-  preguntar: () => void
+  /** Corre al nido y se queda olfateando. `burbuja` cambia el texto de "Buscando…". */
+  preguntar: (burbuja?: string) => void
   enfocar: () => void
-  terminar: (resultado: "ok" | "error") => void
+  /** Termina la búsqueda. `burbuja` cambia "¡Lo encontré!"; null no muestra nada. */
+  terminar: (resultado: "ok" | "error", burbuja?: string | null) => void
 }
 
 type Props = {
@@ -142,7 +144,7 @@ export function RastroLibre({ textos, ref }: Props) {
   useImperativeHandle(
     ref,
     () => ({
-      preguntar() {
+      preguntar(texto) {
         const p = puntoNido()
         if (!p) return
         limpiar()
@@ -152,7 +154,7 @@ export function RastroLibre({ textos, ref }: Props) {
         setEstado("atento")
         setBurbuja(null)
         caminar(p, 520, () => {
-          if (buscandoRef.current) setBurbuja(textos.buscando)
+          if (buscandoRef.current) setBurbuja(texto ?? textos.buscando)
         })
       },
       enfocar() {
@@ -165,7 +167,7 @@ export function RastroLibre({ textos, ref }: Props) {
         caminar(p, 260)
         volverAPasear(12000)
       },
-      terminar(resultado) {
+      terminar(resultado, texto) {
         buscandoRef.current = false
         setBuscando(false)
         if (resultado === "error") {
@@ -175,8 +177,9 @@ export function RastroLibre({ textos, ref }: Props) {
           return
         }
         setEstado("atento")
-        setBurbuja(textos.encontrado)
-        setSalto((n) => n + 1)
+        const final = texto === undefined ? textos.encontrado : texto
+        setBurbuja(final)
+        if (final) setSalto((n) => n + 1)
         luego(2200, () => setBurbuja(null))
         volverAPasear(7000)
       },
