@@ -349,7 +349,7 @@ export function RastroLibre({ textos, ref }: Props) {
       {burbuja && (
         <p
           aria-hidden
-          className="entra absolute top-1 left-[calc(100%-8px)] z-10 whitespace-nowrap bg-white px-1.5 py-0.5 text-caption font-semibold text-noche"
+          className="entra absolute top-1 left-full -ml-1 z-10 whitespace-nowrap bg-white px-1.5 py-0.5 text-caption font-semibold text-noche"
         >
           {burbuja}
         </p>
@@ -362,7 +362,7 @@ export function RastroLibre({ textos, ref }: Props) {
         className="pointer-events-auto block cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-claro"
         style={{
           transform: `scale(${escala}) rotate(${inclinacion}deg)`,
-          transformOrigin: "50% 100%",
+          transformOrigin: "bottom center",
           transition: "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
