@@ -27,6 +27,18 @@ describe("buildSystemPrompt", () => {
   })
 })
 
+describe("buildSystemPrompt · redacción", () => {
+  // En producción se colaron "streamline" en una respuesta en español y
+  // "un sistema que garantice el rastreo" en otra.
+  it("prohíbe mezclar idiomas y los anglicismos", () => {
+    expect(buildSystemPrompt("rol", "es")).toContain("sin anglicismos")
+  })
+
+  it("prohíbe el verbo garantizar en cualquier forma", () => {
+    expect(buildSystemPrompt("rol", "es")).toContain("No uses el verbo garantizar en ninguna forma")
+  })
+})
+
 describe("roleFor", () => {
   it("el Agente de Diagnóstico cierra con la frase del idioma pedido", () => {
     expect(roleFor("diagnostico", "es")).toContain("escriba «agendar» y le tomo los datos")
