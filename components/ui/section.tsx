@@ -5,7 +5,7 @@ type SectionProps = {
   eyebrow?: string
   title?: string
   intro?: string
-  tone?: "bg" | "white" | "navy"
+  tone?: "bg" | "white" | "navy" | "noche"
   align?: "left" | "center"
   children: ReactNode
 }
@@ -14,6 +14,7 @@ const TONE_CLASSES: Record<NonNullable<SectionProps["tone"]>, string> = {
   bg: "bg-bg text-ink",
   white: "bg-white text-ink",
   navy: "bg-navy text-white",
+  noche: "bg-noche text-line",
 }
 
 export function Eyebrow({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
@@ -40,7 +41,8 @@ export function Section({
   align = "left",
   children,
 }: SectionProps) {
-  const dark = tone === "navy"
+  const dark = tone === "navy" || tone === "noche"
+  const noche = tone === "noche"
   const centered = align === "center"
   return (
     <section id={id} className={TONE_CLASSES[tone]}>
@@ -54,8 +56,10 @@ export function Section({
             {eyebrow && <Eyebrow tone={dark ? "dark" : "light"}>{eyebrow}</Eyebrow>}
             {title && (
               <h2
-                className={`text-h2 font-bold text-balance md:text-h1 ${
-                  dark ? "text-white" : "text-navy"
+                className={`text-h2 text-balance md:text-h1 ${
+                  noche
+                    ? "font-mono font-extrabold tracking-tight text-white"
+                    : `font-bold ${dark ? "text-white" : "text-navy"}`
                 }`}
               >
                 {title}

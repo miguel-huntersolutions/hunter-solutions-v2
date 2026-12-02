@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { track } from "@vercel/analytics"
+import { Rastro } from "@/components/brand/rastro"
 import { SendHorizontal } from "lucide-react"
 
 type Message = { role: "user" | "assistant"; content: string }
@@ -67,6 +68,11 @@ export function AgentPanel({ endpoint, title, placeholder, suggestions = [], ton
     }
   }
 
+  // Rastro no tiene estado propio: lo deriva del panel, así no pueden
+  // contradecirse. En reposo se queda sin ojos a 24px, que parece apagado antes
+  // de que nadie lo use, así que el estado de espera es "atento".
+  const estadoRastro = status === "loading" ? "hablando" : "atento"
+
   function onSubmit(e: React.FormEvent) {
     e.preventDefault()
     send(input)
@@ -80,9 +86,9 @@ export function AgentPanel({ endpoint, title, placeholder, suggestions = [], ton
     >
       <div className="flex items-center justify-between gap-2 bg-navy px-3 py-2.5">
         <p className="flex items-center gap-2 text-caption font-semibold text-white">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal text-[11px] font-bold text-white">
-            AI
-          </span>
+          {/* Rastro en rejilla de 8: a 24px la de 16 no se lee. Su gesto sigue
+              a la conversación, así que la cara dice lo mismo que el botón. */}
+          <Rastro estado={estadoRastro} px={3} compacto decorativo className="shrink-0" />
           {title}
         </p>
         <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-line">

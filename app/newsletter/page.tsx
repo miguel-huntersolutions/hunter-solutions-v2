@@ -25,7 +25,7 @@ export default function NewsletterPage() {
   }
 
   return (
-    <div className="bg-bg">
+    <div className="bg-noche">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd) }}
@@ -60,7 +60,7 @@ export default function NewsletterPage() {
 
       <div className="mx-auto max-w-[820px] px-2 py-8 md:py-12">
         {issues.length === 0 ? (
-          <p className="text-body text-slate">
+          <p className="text-body text-line/85">
             La primera edición se publica pronto. Mientras tanto, puede{" "}
             <Link href="/recursos" className="underline hover:text-teal">
               leer las guías de IA aplicada
@@ -71,12 +71,12 @@ export default function NewsletterPage() {
           <div className="flex flex-col gap-8">
             {/* Última edición, destacada */}
             <section className="flex flex-col gap-3">
-              <h2 className="text-caption font-semibold uppercase tracking-wide text-slate">
+              <h2 className="text-caption font-mono font-bold uppercase tracking-wide text-teal-claro">
                 Última edición
               </h2>
               <Link
                 href={`/newsletter/${ultima.slug}`}
-                className="hst-card hst-card-hover group flex flex-col gap-3 border-l-4 border-l-teal p-5"
+                className="hst-card-hover group flex flex-col gap-3 border border-noche-linea border-l-4 border-l-teal bg-ink p-5"
               >
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-slate">
                   <span className="bg-navy px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
@@ -84,11 +84,11 @@ export default function NewsletterPage() {
                   </span>
                   <time dateTime={ultima.datePublished}>{formatIssueDate(ultima.datePublished)}</time>
                 </div>
-                <h3 className="text-h2 font-bold text-navy text-balance group-hover:text-teal-dark">
+                <h3 className="text-h2 font-mono font-extrabold text-white text-balance group-hover:text-teal-claro">
                   {ultima.titulo}
                 </h3>
-                <p className="max-w-[68ch] text-body leading-relaxed text-slate">{ultima.extracto}</p>
-                <span className="inline-flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-teal-dark">
+                <p className="max-w-[68ch] text-body leading-relaxed text-line/85">{ultima.extracto}</p>
+                <span className="inline-flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-teal-claro">
                   Leer la edición
                   <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -97,7 +97,7 @@ export default function NewsletterPage() {
 
             {anteriores.length > 0 && (
               <section className="flex flex-col gap-3">
-                <h2 className="text-caption font-semibold uppercase tracking-wide text-slate">
+                <h2 className="text-caption font-mono font-bold uppercase tracking-wide text-teal-claro">
                   Ediciones anteriores
                 </h2>
                 <ul className="flex flex-col gap-3">
@@ -105,7 +105,7 @@ export default function NewsletterPage() {
                     <li key={i.slug}>
                       <Link
                         href={`/newsletter/${i.slug}`}
-                        className="hst-card hst-card-hover group flex flex-col gap-2 p-4"
+                        className="hst-card-hover group flex flex-col gap-2 border border-noche-linea bg-ink p-4"
                       >
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-slate">
                           <span aria-hidden className="font-bold tabular-nums text-teal">
@@ -113,10 +113,10 @@ export default function NewsletterPage() {
                           </span>
                           <time dateTime={i.datePublished}>{formatIssueDate(i.datePublished)}</time>
                         </div>
-                        <h3 className="text-h3 font-bold text-navy text-balance group-hover:text-teal-dark">
+                        <h3 className="text-h3 font-mono font-bold text-white text-balance group-hover:text-teal-claro">
                           {i.titulo}
                         </h3>
-                        <p className="max-w-[68ch] text-body leading-relaxed text-slate">{i.extracto}</p>
+                        <p className="max-w-[68ch] text-body leading-relaxed text-line/85">{i.extracto}</p>
                       </Link>
                     </li>
                   ))}
