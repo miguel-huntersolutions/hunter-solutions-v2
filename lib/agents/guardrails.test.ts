@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { levels } from "@/content"
-import { stripMarkdown, validateAgentOutput } from "./guardrails"
+import { safeFallback, stripMarkdown, validateAgentOutput } from "./guardrails"
+import { CIERRE_DIAGNOSTICO } from "./roles"
 
 /**
  * Estos tests fijan el comportamiento ACTUAL del guardrail de salida, no el
@@ -89,8 +90,7 @@ describe("validateAgentOutput · cierre fijo del Agente de Diagnóstico", () => 
   // El rol obliga a terminar cada respuesta con esta frase literal. Si los
   // patrones de importe o de garantía la marcaran, el agente entraría en el
   // reintento correctivo en TODAS sus respuestas y acabaría en SAFE_FALLBACK.
-  const CIERRE =
-    "Si quiere que lo revisemos con su caso real, agende 30 minutos sin costo en la sección Hablemos de esta página."
+  const CIERRE = CIERRE_DIAGNOSTICO.es
 
   it("no dispara ninguna violación por sí solo", () => {
     expect(tipos(CIERRE)).toEqual([])
@@ -104,6 +104,42 @@ describe("validateAgentOutput · cierre fijo del Agente de Diagnóstico", () => 
       CIERRE,
     ].join(" ")
     expect(tipos(respuesta)).toEqual([])
+  })
+})
+
+describe("validateAgentOutput · respuestas en inglés", () => {
+  // La home en /en conversa en inglés. Sin estos patrones, una promesa de
+  // retorno o un importe inventado en inglés pasaría sin control.
+
+  it("bloquea importes en millones que no son bordes publicados", () => {
+    expect(tipos("The project would cost around COP 37 million.")).toEqual(["importe_no_publicado"])
+  })
+
+  it("acepta los bordes de los rangos publicados escritos en inglés", () => {
+    const borde = levels[0].rangoMax / 1_000_000
+    expect(tipos(`Level 1 goes up to COP ${borde} million, before VAT.`)).toEqual([])
+  })
+
+  it("bloquea las promesas de resultado", () => {
+    expect(tipos("We guarantee you will see the return.")).toEqual(["garantia_de_resultado"])
+    expect(tipos("This comes with guaranteed ROI.")).toEqual(["garantia_de_resultado"])
+  })
+
+  it("bloquea las peticiones de datos sensibles", () => {
+    expect(tipos("Please send me your credit card number so I can check.")).toEqual([
+      "solicitud_datos_sensibles",
+    ])
+  })
+
+  it("deja pasar el cierre fijo en inglés", () => {
+    expect(tipos(CIERRE_DIAGNOSTICO.en)).toEqual([])
+  })
+})
+
+describe("safeFallback", () => {
+  it("responde en el idioma de la conversación", () => {
+    expect(safeFallback("es")).toMatch(/^Prefiero no improvisar/)
+    expect(safeFallback("en")).toMatch(/^I'd rather not guess/)
   })
 })
 

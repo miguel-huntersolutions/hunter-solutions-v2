@@ -1,11 +1,9 @@
 "use client"
 
-import { useRef, useState } from "react"
-import { track } from "@vercel/analytics"
+import { useState } from "react"
+import { useAgentChat } from "@/components/agents/use-agent-chat"
 import { Rastro } from "@/components/brand/rastro"
 import { SendHorizontal } from "lucide-react"
-
-type Message = { role: "user" | "assistant"; content: string }
 
 type AgentPanelProps = {
   endpoint: string
@@ -23,49 +21,15 @@ type AgentPanelProps = {
  * con la alternativa humana (agendar sesión), nunca un error crudo.
  */
 export function AgentPanel({ endpoint, title, placeholder, suggestions = [], tone = "dark" }: AgentPanelProps) {
-  const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState("")
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle")
-  const scrollRef = useRef<HTMLDivElement>(null)
+  const { messages, status, send: enviar, lastAssistantMessage, scrollRef } = useAgentChat(endpoint)
 
   const dark = tone === "dark"
-  const last = messages[messages.length - 1]
-  const lastAssistantMessage = last?.role === "assistant" ? last.content : ""
 
-  async function send(text: string) {
-    const content = text.trim()
-    if (!content || status === "loading") return
-    const next: Message[] = [...messages, { role: "user", content }]
-    setMessages(next)
+  function send(text: string) {
+    if (!text.trim() || status === "loading") return
     setInput("")
-    setStatus("loading")
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
-      })
-      if (!res.ok || !res.body) throw new Error(`status ${res.status}`)
-      const reader = res.body.getReader()
-      const decoder = new TextDecoder()
-      let assistant = ""
-      setMessages((m) => [...m, { role: "assistant", content: "" }])
-      for (;;) {
-        const { done, value } = await reader.read()
-        if (done) break
-        assistant += decoder.decode(value, { stream: true })
-        setMessages((m) => [...m.slice(0, -1), { role: "assistant", content: assistant }])
-        scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
-      }
-      setStatus("idle")
-      // Mismo criterio que <Analytics /> en app/layout.tsx: solo en producción.
-      if (process.env.NODE_ENV === "production") {
-        track("diagnostico_respondido", { endpoint })
-      }
-    } catch {
-      setMessages(next)
-      setStatus("error")
-    }
+    void enviar(text)
   }
 
   // Rastro no tiene estado propio: lo deriva del panel, así no pueden
@@ -139,7 +103,7 @@ export function AgentPanel({ endpoint, title, placeholder, suggestions = [], ton
         {status === "error" && (
           <div className={`self-start border px-2 py-1 text-caption ${dark ? "border-slate text-line" : "border-line text-slate"}`}>
             El agente no está disponible en este momento. Puede{" "}
-            <a href="#contacto" className="font-semibold text-teal underline">
+            <a href="/contacto" className="font-semibold text-teal underline">
               agendar una sesión de 30 minutos
             </a>{" "}
             y el equipo le responde en persona.

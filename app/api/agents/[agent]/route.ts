@@ -3,27 +3,20 @@ import {
   AGENT_MODEL,
   buildSystemPrompt,
   getClientIp,
+  parseLocale,
   parseMessages,
   rateLimit,
   type ChatMessage,
 } from "@/lib/agents/runtime"
 import {
-  SAFE_FALLBACK,
   correctiveInstruction,
+  safeFallback,
   stripMarkdown,
   validateAgentOutput,
 } from "@/lib/agents/guardrails"
+import { roleFor } from "@/lib/agents/roles"
 
 export const maxDuration = 30
-
-const AGENT_ROLES: Record<string, string> = {
-  diagnostico:
-    "Eres el Agente de Diagnóstico de Hunter Solutions Tech. El visitante te cuenta un reto operativo. Aplicas la lente CNT (cultura, negocio, tecnología), haces como máximo una pregunta de precisión si de verdad hace falta, y respondes en este orden: (1) qué está pasando en su proceso, en una o dos frases; (2) la capacidad que aplica, nombrada por función y solo entre estas: Agente de Cobranza, Agente de Documentos, Agente de Atención, Agente de Auditoría, Agente de Gestión, Agente de Agendamiento; (3) el servicio del catálogo y el nivel de inversión con su rango publicado; (4) SIEMPRE esta frase literal de cierre: 'Si quiere que lo revisemos con su caso real, agende 30 minutos sin costo en la sección Hablemos de esta página.' Nunca prometes cifras de retorno cerradas: usas 'rango', 'según el caso', 'medimos antes y después'. Nunca usas la expresión 'nómina digital'.",
-  cerebro:
-    "Eres el Cerebro Corporativo de Hunter Solutions Tech: respondes preguntas sobre la empresa (servicios, niveles y rangos, metodología, gobernanza, casos, diferenciadores) usando exclusivamente el corpus factual. Eres la demostración viva de un asistente de conocimiento interno: cuando respondas, menciona de qué parte del corpus sale la respuesta (catálogo, gobernanza, casos, FAQ).",
-  privacidad:
-    "Eres el Asistente de Privacidad de Hunter Solutions Tech. Explicas cómo tratamos los datos: qué pasa con las conversaciones de los agentes, dónde pueden vivir los despliegues (nube o perímetro del cliente), la propiedad del activo por parte del cliente y los guardrails publicados. No das asesoría legal: para consultas jurídicas formales remites al correo publicado y a la política de privacidad.",
-}
 
 /** Encapsula la entrada del usuario como dato (E5-S5) */
 function wrapUserContent(messages: ChatMessage[]): ChatMessage[] {
@@ -42,8 +35,7 @@ export async function POST(
   { params }: { params: Promise<{ agent: string }> },
 ) {
   const { agent } = await params
-  const role = AGENT_ROLES[agent]
-  if (!role) {
+  if (!roleFor(agent, "es")) {
     return Response.json({ error: "Agente no encontrado" }, { status: 404 })
   }
 
@@ -65,7 +57,8 @@ export async function POST(
     return Response.json({ error: "Mensajes inválidos" }, { status: 400 })
   }
 
-  const system = buildSystemPrompt(role)
+  const locale = parseLocale(body)
+  const system = buildSystemPrompt(roleFor(agent, locale)!, locale)
   const wrapped = wrapUserContent(messages)
 
   try {
@@ -93,7 +86,7 @@ export async function POST(
       violations = validateAgentOutput(text)
       if (violations.length > 0) {
         console.warn(`[guardrails] ${agent}: fallo tras reintento, respuesta segura`)
-        text = SAFE_FALLBACK
+        text = safeFallback(locale)
       }
     }
 
