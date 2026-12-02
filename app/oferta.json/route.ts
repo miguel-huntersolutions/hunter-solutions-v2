@@ -81,7 +81,7 @@ export function GET() {
     contacto: {
       correo: brand.email,
       whatsapp: whatsappUrl("Hola, quiero agendar un diagnóstico de 30 minutos"),
-      agendar: absoluteUrl("/#contacto"),
+      agendar: absoluteUrl("/contacto"),
       sesion: "Diagnóstico de 30 minutos, sin costo.",
     },
   }

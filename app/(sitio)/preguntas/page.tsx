@@ -42,7 +42,7 @@ export default function PreguntasPage() {
 
         <footer className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
           <Link
-            href="/#contacto"
+            href="/contacto"
             className="bg-navy px-3 py-1 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal"
           >
             Agendar diagnóstico

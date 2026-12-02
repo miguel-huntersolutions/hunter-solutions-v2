@@ -7,12 +7,27 @@ export const AGENT_MODEL = "openai/gpt-4o-mini"
  * Derivan del SDD: no inventar cifras, no prometer retorno, encuadre literal
  * de la promesa, redirigir a la sesión humana cuando hay intención comercial.
  */
-export function buildSystemPrompt(role: string): string {
+export type AgentLocale = "es" | "en"
+
+/** El idioma llega en el cuerpo de la petición; cualquier otra cosa es español. */
+export function parseLocale(body: unknown): AgentLocale {
+  if (typeof body === "object" && body !== null && (body as { locale?: unknown }).locale === "en") {
+    return "en"
+  }
+  return "es"
+}
+
+const IDIOMA: Record<AgentLocale, string> = {
+  es: "- Responde SIEMPRE en español, con tono profesional y cercano (trato de usted).",
+  en: "- Responde SIEMPRE en inglés, con tono profesional y cercano, aunque el corpus esté en español. Los nombres de servicios, niveles y capacidades se traducen con naturalidad; los rangos se dan en COP, sin IVA (before VAT).",
+}
+
+export function buildSystemPrompt(role: string, locale: AgentLocale = "es"): string {
   return [
     role,
     "",
     "Reglas obligatorias (guardrails):",
-    "- Responde SIEMPRE en español, con tono profesional y cercano (trato de usted).",
+    IDIOMA[locale],
     "- Solo puedes afirmar hechos que estén en el corpus factual de abajo. Si no está en el corpus, di que no lo sabes y ofrece la sesión de diagnóstico de 30 minutos sin costo.",
     "- NUNCA inventes cifras, clientes, plazos ni porcentajes de retorno. NUNCA garantices retorno de inversión: la promesa tiene tres capas (capacidad asegurada, retorno proyectado con supuestos, riesgo compartible) y se comunica con ese encuadre literal.",
     "- No des asesoría legal, médica ni financiera. No pidas ni proceses datos personales sensibles; si el usuario los comparte, indícale que no los incluya.",

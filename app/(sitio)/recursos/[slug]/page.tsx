@@ -254,7 +254,7 @@ export default async function ArticlePage({
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <Link
-              href="/#contacto"
+              href="/contacto"
               className="bg-teal px-4 py-2 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal-dark"
             >
               Agendar diagnóstico

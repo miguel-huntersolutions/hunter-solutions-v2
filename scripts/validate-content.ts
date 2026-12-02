@@ -216,18 +216,14 @@ for (const [campo, valor] of Object.entries(lineaConfianza)) {
 if (!lineaConfianza.enlaceHref.startsWith("/"))
   fail("lineaConfianza.enlaceHref debe ser una ruta interna")
 
-// ── T-CON-12 · el titular habla de trabajo, no de tecnología ──
-// El H1 es la promesa comercial: la IA es el cómo, no el qué. Si vuelve a
-// nombrar la tecnología, el build falla y obliga a reescribirlo a propósito.
-const H1_VETADO: [RegExp, string][] = [
-  [/\bIA\b/, "IA"],
-  [/inteligencia artificial/i, "inteligencia artificial"],
-  [/\bagentes?\b/i, "agentes"],
-  [/fuerza laboral digital/i, "Fuerza Laboral Digital"],
-]
-for (const [re, etiqueta] of H1_VETADO) {
-  if (re.test(positioning.h1)) fail(`positioning.h1 no puede nombrar "${etiqueta}": ${positioning.h1}`)
-}
+// ── T-CON-12 · la frase de entrada nombra lo que vendemos ──
+// Antes el H1 tenía vetado hablar de IA. En diciembre de 2026 la home pasó a
+// abrir con la frase de Hunter sobre Personas IA y fuerza laboral digital, así
+// que la regla se invierte: si la frase deja de nombrarlas, el build falla y
+// obliga a decidirlo a propósito.
+if (!/Personas IA/.test(positioning.h1)) fail(`positioning.h1 debe nombrar "Personas IA": ${positioning.h1}`)
+if (!/fuerza laboral digital/i.test(positioning.apoyo))
+  fail(`positioning.apoyo debe nombrar la fuerza laboral digital: ${positioning.apoyo}`)
 if (positioning.h1Lineas.join(" ") !== positioning.h1) {
   fail("positioning.h1Lineas debe reconstruir exactamente positioning.h1")
 }

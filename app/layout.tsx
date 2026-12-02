@@ -2,8 +2,6 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { JetBrains_Mono, Open_Sans } from 'next/font/google'
 import { SITE_URL } from '@/lib/seo'
-import { SiteHeader } from '@/components/layout/site-header'
-import { SiteFooter } from '@/components/layout/site-footer'
 import { CookieNotice } from '@/components/layout/cookie-notice'
 import { OrgJsonLd } from '@/components/seo/org-jsonld'
 import './globals.css'
@@ -64,15 +62,7 @@ export default function RootLayout({
   return (
     <html lang="es-CO" className={`${openSans.variable} ${jetbrainsMono.variable} bg-bg`}>
       <body className="antialiased font-sans">
-        <a
-          href="#contenido"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-navy focus:px-2 focus:py-1 focus:text-white"
-        >
-          Saltar al contenido
-        </a>
-        <SiteHeader />
-        <main id="contenido">{children}</main>
-        <SiteFooter />
+        {children}
         <CookieNotice />
         <OrgJsonLd />
         {process.env.NODE_ENV === 'production' && <Analytics />}

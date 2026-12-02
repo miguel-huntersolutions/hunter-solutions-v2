@@ -143,7 +143,7 @@ export function Tools() {
               <div className="mt-2 border border-line bg-white p-2 text-caption text-slate">
                 Alcanzó el límite de 5 ejecuciones por hora de esta herramienta. Si quiere seguir
                 explorando,{" "}
-                <Link href="/#contacto" className="font-semibold text-teal underline">
+                <Link href="/contacto" className="font-semibold text-teal underline">
                   agende la sesión de 30 minutos sin costo
                 </Link>
                 .

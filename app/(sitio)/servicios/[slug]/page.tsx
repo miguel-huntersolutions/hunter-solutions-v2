@@ -165,7 +165,7 @@ export default async function ServicePage({
               Probar el diagnóstico
             </Link>
             <Link
-              href="/#contacto"
+              href="/contacto"
               className="border border-white px-3 py-1 text-caption font-semibold uppercase tracking-wide text-white"
             >
               Agendar sesión

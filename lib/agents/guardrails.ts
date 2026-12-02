@@ -1,4 +1,5 @@
 import { formatLevelRange, levels, services } from "@/content"
+import type { AgentLocale } from "./runtime"
 
 /**
  * Guardrails de salida (E5-S4): la respuesta del modelo se valida ANTES de
@@ -23,10 +24,12 @@ for (const l of levels) {
 const AMOUNT_PATTERNS = [
   /\$?\s?(\d{1,3})\s?(?:millones|millón)/gi,
   /\$\s?(\d{1,3})(?:[.,]\d{3}){2,}/g,
+  // Inglés: "COP 10 million", "10 million pesos"
+  /\$?\s?(\d{1,3})\s?million/gi,
 ]
 
 const GUARANTEE_PATTERN =
-  /garantizamos|garantizado|garantía de resultado|retorno garantizado|roi garantizado/i
+  /garantizamos|garantizado|garantía de resultado|retorno garantizado|roi garantizado|\bwe guarantee\b|\bguaranteed\b|\bguarantee (?:of )?(?:results|returns|roi)\b/i
 
 // "Nómina digital" salió del vocabulario de marca: la oferta se nombra
 // "Fuerza Laboral Digital" o "capacidades digitales".
@@ -37,6 +40,9 @@ const SENSITIVE_REQUEST_PATTERN =
 
 /** Limpieza defensiva: el modelo debe responder en texto plano, pero si
  * cuela markdown (negritas, encabezados) lo eliminamos antes de mostrarlo. */
+const SENSITIVE_REQUEST_PATTERN_EN =
+  /(?:give me|send me|share|provide|enter|tell me)[^.]{0,60}(?:id number|national id|credit card|card number|password|credentials)/i
+
 export function stripMarkdown(text: string): string {
   return text
     .replace(/\*\*([^*]+)\*\*/g, "$1")
@@ -77,7 +83,7 @@ export function validateAgentOutput(text: string): GuardrailViolation[] {
     })
   }
 
-  if (SENSITIVE_REQUEST_PATTERN.test(text)) {
+  if (SENSITIVE_REQUEST_PATTERN.test(text) || SENSITIVE_REQUEST_PATTERN_EN.test(text)) {
     violations.push({
       tipo: "solicitud_datos_sensibles",
       detalle: "La respuesta solicita datos sensibles.",
@@ -96,11 +102,19 @@ export function correctiveInstruction(violations: GuardrailViolation[]): string 
       " (COP, sin IVA).",
     "No prometas garantías de resultado ni de retorno. No pidas datos sensibles.",
     'No uses la expresión "nómina digital": la oferta se llama Fuerza Laboral Digital o capacidades digitales.',
+    "Responde en el mismo idioma de tu respuesta anterior.",
   ].join(" ")
 }
 
 export const SAFE_FALLBACK =
   "Prefiero no improvisar una respuesta sobre eso. Lo que sí puedo decirle con certeza está publicado en la página: el catálogo de servicios por niveles con sus rangos de referencia, la metodología de cuatro etapas y la gobernanza completa. Si quiere una lectura seria de su caso, agende la sesión de diagnóstico de 30 minutos sin costo en la sección de contacto."
+
+export const SAFE_FALLBACK_EN =
+  "I'd rather not guess on that one. What I can tell you for certain is published on this site: the service catalog by level with its reference ranges, the four-stage methodology and the full governance framework. If you want a serious read of your case, book the free 30-minute diagnostic session at huntersolutions.tech/contacto."
+
+export function safeFallback(locale: AgentLocale): string {
+  return locale === "en" ? SAFE_FALLBACK_EN : SAFE_FALLBACK
+}
 
 /** Nombres de servicio publicados, útil para trazas de monitoreo */
 export const PUBLISHED_SERVICE_NAMES = services.map((s) => s.nombre)

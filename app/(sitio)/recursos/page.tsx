@@ -71,7 +71,7 @@ export default function RecursosPage() {
               Radar IA Semanal
             </Link>{" "}
             o{" "}
-            <Link href="/#contacto" className="underline hover:text-teal">
+            <Link href="/contacto" className="underline hover:text-teal">
               agendar una sesión de diagnóstico
             </Link>
             .

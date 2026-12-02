@@ -16,3 +16,4 @@ node_modules
 # TypeScript (generados por next build ahora que la verificación de tipos está activa)
 *.tsbuildinfo
 next-env.d.ts
+.taste-skill/

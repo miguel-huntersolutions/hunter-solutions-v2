@@ -152,7 +152,7 @@ export default async function SectorPage({
                 Mientras tanto, con gusto le compartimos ejemplos aplicables en una conversación.
               </span>
               <Link
-                href="/#contacto"
+                href="/contacto"
                 className="inline-flex w-fit items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-teal-dark underline"
               >
                 Hablemos de su caso
@@ -186,7 +186,7 @@ export default async function SectorPage({
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/#contacto"
+              href="/contacto"
               className="bg-navy px-4 py-2 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal"
             >
               Agendar diagnóstico
