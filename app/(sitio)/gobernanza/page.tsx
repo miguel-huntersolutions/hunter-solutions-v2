@@ -170,7 +170,7 @@ export default function GobernanzaPage() {
 
         <footer className="flex flex-wrap items-center gap-3 border-t border-line pt-3 print:hidden">
           <Link
-            href="/#contacto"
+            href="/contacto"
             className="bg-navy px-3 py-1 text-caption font-semibold uppercase tracking-wide text-white"
           >
             Agendar sesión técnica

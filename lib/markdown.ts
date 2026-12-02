@@ -50,7 +50,7 @@ function bloqueContacto(): string[] {
     "",
     `- Correo: ${brand.email}`,
     `- WhatsApp: ${whatsappUrl("Hola, quiero agendar un diagnóstico de 30 minutos")}`,
-    `- ${CONTACTO} Agende en ${absoluteUrl("/#contacto")}`,
+    `- ${CONTACTO} Agende en ${absoluteUrl("/contacto")}`,
   ]
 }
 

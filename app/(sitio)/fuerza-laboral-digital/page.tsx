@@ -357,7 +357,7 @@ export default function FuerzaLaboralDigitalPage() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/#contacto"
+              href="/contacto"
               className="bg-navy px-4 py-2 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal"
             >
               Agendar diagnóstico

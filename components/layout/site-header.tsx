@@ -41,7 +41,7 @@ export function SiteHeader() {
               )
             })}
             <Link
-              href="/#contacto"
+              href="/contacto"
               className="bg-navy px-3 py-1 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal"
             >
               Hablemos
@@ -76,7 +76,7 @@ export function SiteHeader() {
               ))}
               <li>
                 <Link
-                  href="/#contacto"
+                  href="/contacto"
                   onClick={() => setOpen(false)}
                   className="block bg-navy px-2 py-2 text-body font-semibold text-white"
                 >

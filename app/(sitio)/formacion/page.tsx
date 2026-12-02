@@ -44,7 +44,7 @@ export default function FormacionPage() {
             <p className="text-body leading-relaxed text-line">{training.comoSeAgenda}</p>
           </div>
           <Link
-            href="/#contacto"
+            href="/contacto"
             className="shrink-0 bg-teal px-3 py-1 text-caption font-semibold uppercase tracking-wide text-white"
           >
             Agendar los 30 minutos

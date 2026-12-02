@@ -70,7 +70,7 @@ export function GET() {
     "",
     `- Correo: ${brand.email}`,
     `- WhatsApp: ${whatsappUrl("Hola, quiero agendar un diagnóstico de 30 minutos")}`,
-    `- Diagnóstico de 30 minutos, sin costo: ${SITE_URL}/#contacto`,
+    `- Diagnóstico de 30 minutos, sin costo: ${SITE_URL}/contacto`,
     "",
     "## Optional",
     "",

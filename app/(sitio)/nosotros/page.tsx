@@ -101,7 +101,7 @@ export default function NosotrosPage() {
             Salimos de la sesión con dos o tres oportunidades concretas y por dónde empezar.
           </p>
           <Link
-            href="/#contacto"
+            href="/contacto"
             className="mt-4 inline-flex min-h-[48px] items-center bg-teal px-5 py-3 text-caption font-semibold uppercase tracking-wide text-white transition-colors hover:bg-teal-dark"
           >
             Agendar diagnóstico de 30 minutos, sin costo
