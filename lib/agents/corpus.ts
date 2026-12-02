@@ -5,6 +5,7 @@
  */
 import {
   brand,
+  capacidades,
   cnt,
   differentiators,
   faqs,
@@ -73,6 +74,19 @@ export function buildAgentCorpus(): string {
     lines.push(`Sectores: ${s.sectoresRelevantes.join(", ")}. Ficha: /servicios/${s.slug}`)
     lines.push("")
   }
+
+  lines.push("## Tabla de capacidades (el Agente de Diagnóstico elige UNA y usa SUS servicios, nunca otros)")
+  const nombre = (id: string) => {
+    const s = services.find((x) => x.id === id)
+    return s ? `${s.nombre} (Nivel ${s.nivel})` : id
+  }
+  for (const c of capacidades) {
+    const productivo = c.productivo
+      .map((p) => `${nombre(p.servicio)}${p.cuando ? ` ${p.cuando}` : ""}`)
+      .join("; ")
+    lines.push(`- ${c.nombre}: para ${c.paraQue}. Para empezar: ${nombre(c.entrada)}. En operación: ${productivo}.`)
+  }
+  lines.push("")
 
   lines.push("## Gobernanza e ingeniería")
   for (const g of [...governance.arquitectura, ...governance.observabilidad]) {
