@@ -15,6 +15,8 @@ export {
   faqs,
 } from "./narrative"
 export { levels, services, roles } from "./commercial"
+export { capacidades } from "./capacidades"
+export type { Capacidad } from "./capacidades"
 export {
   governance,
   cases,
