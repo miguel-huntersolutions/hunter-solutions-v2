@@ -2,7 +2,8 @@
  * Capacidades: lo que el Agente de Diagnóstico nombra cuando un visitante le
  * cuenta un reto, y el servicio del catálogo que corresponde a cada una.
  *
- * Tabla aprobada por Migue el 2026-12-01. Antes las capacidades eran seis
+ * Tabla aprobada por Migue el 2026-12-01; Gestión del Conocimiento se sumó el
+ * mismo día a pedido suyo. Antes las capacidades eran seis
  * nombres sueltos en el prompt, sin definición ni servicio, y el modelo
  * adivinaba. Si cambia el catálogo, lib/agents/capacidades.test.ts falla
  * hasta que esta tabla apunte a servicios que existan.
@@ -57,6 +58,14 @@ export const capacidades: Capacidad[] = [
       { servicio: "agente-revision-legal", cuando: "si son contratos" },
       { servicio: "automatizacion-reclutamiento", cuando: "si son hojas de vida o selección" },
     ],
+  },
+  {
+    id: "conocimiento",
+    nombre: "Agente de Gestión del Conocimiento",
+    paraQue:
+      "leer y aprender de los documentos e información de la empresa, responder sobre ella y entregarla lista para analizar o entender qué está pasando",
+    entrada: "piloto-asistente-conocimiento",
+    productivo: [{ servicio: "cerebro-corporativo" }],
   },
   {
     id: "agendamiento",

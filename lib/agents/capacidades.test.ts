@@ -14,13 +14,14 @@ import { roleFor } from "./roles"
 const servicioPorId = new Map(services.map((s) => [s.id, s]))
 
 describe("capacidades", () => {
-  it("son las seis que nombra el agente", () => {
+  it("son las siete que nombra el agente", () => {
     expect(capacidades.map((c) => c.nombre)).toEqual([
       "Agente de Cobranza",
       "Agente de Documentos",
       "Agente de Atención",
       "Agente de Auditoría",
       "Agente de Gestión",
+      "Agente de Gestión del Conocimiento",
       "Agente de Agendamiento",
     ])
   })
@@ -54,7 +55,7 @@ describe("el agente recibe la tabla", () => {
     }
   })
 
-  it("el rol de diagnóstico lista las seis y obliga a usar el servicio de la tabla", () => {
+  it("el rol de diagnóstico lista todas y obliga a usar el servicio de la tabla", () => {
     const rol = roleFor("diagnostico", "es")!
     for (const c of capacidades) expect(rol).toContain(c.nombre)
     expect(rol).toContain("tabla de capacidades")
