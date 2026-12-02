@@ -93,6 +93,17 @@ export function validateAgentOutput(text: string): GuardrailViolation[] {
   return violations
 }
 
+/**
+ * true si la respuesta no trae ningún importe en pesos. El Agente de
+ * Diagnóstico debe dar siempre el rango publicado del servicio que recomienda;
+ * sin esta revisión lo omitía en tres de cada cuatro respuestas.
+ */
+export function faltaRango(text: string): boolean {
+  const hayMoneda = /\bCOP\b|pesos|\$/i.test(text)
+  const hayCifra = /\d{1,3}(?:[.,]\d{3})+|\d+\s?(?:millones|millón|million)/i.test(text)
+  return !(hayMoneda && hayCifra)
+}
+
 export function correctiveInstruction(violations: GuardrailViolation[]): string {
   const reasons = violations.map((v) => v.detalle).join(" | ")
   return [

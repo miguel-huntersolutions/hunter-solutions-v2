@@ -10,6 +10,7 @@ import {
 } from "@/lib/agents/runtime"
 import {
   correctiveInstruction,
+  faltaRango,
   safeFallback,
   stripMarkdown,
   validateAgentOutput,
@@ -88,6 +89,30 @@ export async function POST(
         console.warn(`[guardrails] ${agent}: fallo tras reintento, respuesta segura`)
         text = safeFallback(locale)
       }
+    }
+
+    // El Agente de Diagnóstico debe dar el rango publicado cuando recomienda un
+    // servicio (si solo hizo una pregunta de precisión, no hay cierre y no aplica).
+    // Faltar el rango no es peligroso: se pide una vez y, si vuelve a faltar,
+    // se entrega la respuesta tal cual en lugar de la respuesta segura.
+    const recomienda = text.includes("«agendar»") || text.includes('"book"')
+    if (agent === "diagnostico" && recomienda && faltaRango(text)) {
+      console.warn(`[guardrails] ${agent}: respuesta sin rango, se pide de nuevo`)
+      const retry = await generateText({
+        model: AGENT_MODEL,
+        system,
+        messages: [
+          ...wrapped,
+          { role: "assistant" as const, content: text },
+          {
+            role: "user" as const,
+            content:
+              "Tu respuesta no incluyó el rango de inversión publicado del servicio que recomendaste. Reescríbela igual, en el mismo idioma y en prosa corrida sin numerar, agregando el nivel y su rango en COP sin IVA tal como aparece en la tabla de capacidades.",
+          },
+        ],
+        abortSignal: AbortSignal.timeout(20_000),
+      })
+      if (validateAgentOutput(retry.text).length === 0 && !faltaRango(retry.text)) text = retry.text
     }
 
     return new Response(stripMarkdown(text), {

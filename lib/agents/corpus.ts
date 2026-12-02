@@ -78,7 +78,7 @@ export function buildAgentCorpus(): string {
   lines.push("## Tabla de capacidades (el Agente de Diagnóstico elige UNA y usa SUS servicios, nunca otros)")
   const nombre = (id: string) => {
     const s = services.find((x) => x.id === id)
-    return s ? `${s.nombre} (Nivel ${s.nivel})` : id
+    return s ? `${s.nombre} (Nivel ${s.nivel}, ${formatLevelRange(s.nivel)} sin IVA)` : id
   }
   for (const c of capacidades) {
     const productivo = c.productivo
