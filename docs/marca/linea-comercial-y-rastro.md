@@ -4,7 +4,8 @@ Ajustes de marca de Hunter Solutions Tech, diciembre de 2026.
 
 Este documento recoge lo que cambió en la marca comercial y todo lo que se creó alrededor de
 Rastro. Complementa el manual de marca HST (paleta, logo, Open Sans, 60-30-10), no lo reemplaza.
-Donde los dos dicen cosas distintas, la sección «Decisiones pendientes» lo señala.
+Los puntos donde los dos decían cosas distintas se resolvieron el 2026-12-03 (sección 5) y ya
+están aplicados en el manual del plugin de HST, versión 1.3.0.
 
 Fuente de verdad en el código: `content/narrative.ts`, `content/home.ts`,
 `content/capacidades.ts`, `components/brand/rastro.tsx` y `app/globals.css` del repositorio
@@ -62,8 +63,10 @@ definición y recomienda **solo** los servicios de su fila, con nivel y rango.
 - **Trato de usted**, tono profesional y cercano. Frases claras; el beneficio antes que la jerga.
 - **Un solo idioma por texto.** En español, sin anglicismos: «agilizar» y no *streamline*,
   «flujo de trabajo» y no *workflow*, «hallazgos» y no *insights*, «desempeño» y no *performance*.
-- **Sin garantías.** No se usa el verbo «garantizar» en ninguna forma. En su lugar: «permite»,
-  «ayuda a», «busca», «rango», «según el caso», «medimos antes y después».
+- **Promesa en tres capas.** Se garantiza solo la capacidad entregada y funcionando; el retorno
+  se proyecta con rango y supuestos y se mide; el riesgo se comparte si el cliente lo prefiere.
+  **En el sitio y en los agentes no se usa «garantizar» en ninguna forma**: «permite», «ayuda a»,
+  «busca», «rango», «según el caso», «medimos antes y después».
 - **Sin cifras que no estén publicadas.** Nada de «100 %», porcentajes de retorno ni plazos
   cerrados que no estén en el catálogo.
 - **Sin guion largo** en copy de cara a cliente.
@@ -197,16 +200,21 @@ que sigue el rastro del trabajo que hoy nadie hace en la empresa. Habla en nombr
   la Ley 1581.
 - Solo repite el primer nombre del visitante, nunca su texto libre (evita que se use para spam).
 
-## 5. Decisiones pendientes
+## 5. Decisiones de marca (2026-12-03)
 
-Estos puntos del manual de marca HST vigente chocan con lo que el sitio ya aplica. No se
-cambiaron en el manual; necesitan una decisión.
+El manual de marca HST decía cosas distintas a lo que aplica el sitio. Migue aprobó estas
+propuestas el 2026-12-03 y quedaron aplicadas en el manual del plugin de HST (v1.3.0).
 
-| El manual dice | El sitio aplica | Propuesta |
-|---|---|---|
-| Elevator pitch: «…para escalar sin límites y **garantizar** tu ROI.» | Prohibido «garantizar» y prometer retorno | Reescribir el pitch sin garantía, con la frase de Fuerza laboral IA |
-| Vocabulario: «99.99%», «ejecución 10x», «hasta 40% de ahorro», «implementaciones en 3–4 meses» | Sin cifras no publicadas; «100 %» vetado | Retirar las cifras o respaldarlas con casos medidos |
-| Voz C-Level en tuteo («Impulsa tu empresa») | Trato de usted en todo el sitio | Unificar en usted |
-| Open Sans para **todo** | JetBrains Mono en titulares de la temperatura cálida | Registrar la excepción de la temperatura cálida en el manual |
-| Teal `#4C9C87` como único verde | Teal claro `#63C8A6` sobre noche | Agregar teal claro como color de la temperatura cálida |
-| Remitente de correos | Hoy sale desde `miguel@huntersolutions.tech` (variable `LEADS_FROM_EMAIL`) | Definir si debe ser `diagnostico@huntersolutions.tech` |
+| Antes, en el manual | Decisión |
+|---|---|
+| Elevator pitch: «Impulsa tu empresa con Hunter Solutions Tech. Orquestación AI-Native y liderazgo Fractional CTO para escalar sin límites y garantizar tu ROI.» | Pitch nuevo: «Fuerza laboral IA que trabaja con su equipo: agentes que se conectan a sus sistemas y hacen el trabajo que hoy nadie hace.» |
+| Vocabulario y promesa con «99.99%», «ejecución 10x», «hasta 40% de ahorro», «implementaciones en 3–4 meses» | Fuera del manual y del sitio. Son objetivos comerciales, no compromisos: en una propuesta solo como referencia marcada y con SLA pactado caso por caso. |
+| «Garantizar» sin matiz | Promesa en tres capas: solo se garantiza la capacidad entregada; el retorno se proyecta y se mide. En el sitio y los agentes, nunca «garantizar». |
+| Tuteo («Impulsa tu empresa») | Trato de usted siempre. |
+| Open Sans para todo | Open Sans para todo, con una excepción registrada: JetBrains Mono 700/800 en titulares de la temperatura cálida. |
+| Teal `#4C9C87` como único verde | Noche `#0B0E14` y teal claro `#63C8A6` agregados a la paleta, solo para la temperatura cálida. |
+| Remitente de correos sin definir | `diagnostico@huntersolutions.tech` es el remitente oficial de avisos y confirmaciones. |
+
+**Pendiente de aplicar en Vercel:** la variable `LEADS_FROM_EMAIL` sigue en
+`miguel@huntersolutions.tech`, así que los correos todavía salen desde esa dirección hasta que se
+cambie o se borre (sin ella, el sitio usa `diagnostico@huntersolutions.tech`).
