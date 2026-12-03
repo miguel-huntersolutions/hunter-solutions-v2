@@ -1,6 +1,7 @@
 import { z } from "zod"
 import { Resend } from "resend"
 import { getClientIp, rateLimit } from "@/lib/agents/runtime"
+import { guardarRespaldo } from "@/lib/leads-respaldo"
 
 /**
  * API de leads (E12). Valida, exige consentimiento explícito (Ley 1581 de 2012)
@@ -51,37 +52,27 @@ export async function POST(req: Request) {
     consentVersion: CONSENT_VERSION,
   }
 
-  const webhook = process.env.LEADS_WEBHOOK_URL
-  let webhookOk = false
-  if (webhook) {
-    try {
-      const res = await fetch(webhook, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead),
-        signal: AbortSignal.timeout(8_000),
-      })
-      if (!res.ok) throw new Error(`webhook status ${res.status}`)
-      webhookOk = true
-    } catch (error) {
-      console.error("[leads] fallo al enviar al CRM:", traceable(lead), error)
-    }
-  }
-
-  // Notificación por correo con Resend. Los remitentes/destinatarios y la API key
-  // viven en variables de entorno, nunca en el código.
-  const emailSent = await sendLeadEmail(lead)
+  // Tres canales en paralelo: CRM por webhook, correo con Resend y el respaldo
+  // privado en Vercel Blob. Basta con que uno reciba la solicitud.
+  const [webhookOk, emailSent, respaldoOk] = await Promise.all([
+    sendToWebhook(lead),
+    sendLeadEmail(lead),
+    guardarRespaldo(lead),
+  ])
 
   // Si ningún canal aceptó el lead, no lo registramos en el log (contendría datos
   // personales con retención indefinida, justo lo contrario de lo que promete la
   // política de privacidad) y tampoco fingimos éxito: el formulario muestra su
   // estado de error, que ya ofrece el correo y el WhatsApp como alternativa.
-  if (!webhookOk && !emailSent) {
+  if (!webhookOk && !emailSent && !respaldoOk) {
     console.error("[leads] lead sin canal de entrega disponible:", traceable(lead))
     return Response.json(
       { error: "No pudimos registrar la solicitud en este momento." },
       { status: 502 },
     )
+  }
+  if (!emailSent) {
+    console.warn("[leads] el correo no salió; la solicitud quedó en otro canal:", traceable(lead), { webhookOk, respaldoOk })
   }
 
   return Response.json({ ok: true, emailSent })
@@ -104,6 +95,24 @@ function maskEmail(email: string): string {
   const [local, domain] = email.split("@")
   if (!domain) return "***"
   return `${local.slice(0, 1)}***@${domain}`
+}
+
+async function sendToWebhook(lead: LeadPayload): Promise<boolean> {
+  const webhook = process.env.LEADS_WEBHOOK_URL
+  if (!webhook) return false
+  try {
+    const res = await fetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(8_000),
+    })
+    if (!res.ok) throw new Error(`webhook status ${res.status}`)
+    return true
+  } catch (error) {
+    console.error("[leads] fallo al enviar al CRM:", traceable(lead), error)
+    return false
+  }
 }
 
 type LeadPayload = {
