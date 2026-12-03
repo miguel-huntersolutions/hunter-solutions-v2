@@ -3,6 +3,7 @@ import { Resend } from "resend"
 import { getClientIp, rateLimit } from "@/lib/agents/runtime"
 import { guardarRespaldo } from "@/lib/leads-respaldo"
 import { remitente } from "@/lib/remitente"
+import { correoConfirmacion } from "@/lib/correo-confirmacion"
 
 /**
  * API de leads (E12). Valida, exige consentimiento explícito (Ley 1581 de 2012)
@@ -20,6 +21,7 @@ const leadSchema = z.object({
   reto: z.string().trim().max(1000).optional(),
   mensaje: z.string().trim().max(1000).optional(),
   origen: z.string().trim().max(40).default("home"),
+  idioma: z.enum(["es", "en"]).default("es"),
   consentimiento: z.union([z.literal("on"), z.literal(true), z.literal("true")]),
   // Honeypot: debe llegar vacío o ausente
   empresa_web: z.string().max(0).optional().or(z.literal("")),
@@ -76,7 +78,11 @@ export async function POST(req: Request) {
     console.warn("[leads] el correo no salió; la solicitud quedó en otro canal:", traceable(lead), { webhookOk, respaldoOk })
   }
 
-  return Response.json({ ok: true, emailSent })
+  // Confirmación al visitante, solo cuando la solicitud ya quedó en algún canal.
+  // Si falla no cambia la respuesta: la solicitud está registrada igual.
+  const confirmacion = await sendConfirmation(lead)
+
+  return Response.json({ ok: true, emailSent, confirmacion })
 }
 
 /**
@@ -96,6 +102,30 @@ function maskEmail(email: string): string {
   const [local, domain] = email.split("@")
   if (!domain) return "***"
   return `${local.slice(0, 1)}***@${domain}`
+}
+
+/** Correo de confirmación al visitante. Las respuestas van al equipo. */
+async function sendConfirmation(lead: LeadPayload): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) return false
+  const equipo = process.env.LEADS_TO_EMAIL?.split(",")[0]?.trim()
+  const { subject, html, text } = correoConfirmacion({ nombre: lead.nombre, idioma: lead.idioma })
+  try {
+    const resend = new Resend(apiKey)
+    const { error } = await resend.emails.send({
+      from: remitente(process.env.LEADS_FROM_EMAIL),
+      to: [lead.email],
+      ...(equipo ? { replyTo: equipo } : {}),
+      subject,
+      html,
+      text,
+    })
+    if (error) throw error
+    return true
+  } catch (error) {
+    console.error("[leads] fallo al enviar la confirmación al visitante:", traceable(lead), error)
+    return false
+  }
 }
 
 async function sendToWebhook(lead: LeadPayload): Promise<boolean> {
@@ -118,6 +148,7 @@ async function sendToWebhook(lead: LeadPayload): Promise<boolean> {
 
 type LeadPayload = {
   nombre: string
+  idioma: "es" | "en"
   email: string
   sector?: string
   reto?: string
