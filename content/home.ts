@@ -97,7 +97,7 @@ export const homeCopy: Record<HomeLocale, HomeCopy> = {
     htmlLang: "en",
     h1Lineas: ["An AI workforce that", "works with your team."],
     apoyo:
-      "That is how a digital workforce is built: agents that connect to your systems and, supervised by your people, do the work nobody in your company is doing today.",
+      "Agents that connect to your systems and, supervised by your people, do the work nobody in your company is doing today.",
     idioma: {
       aria: "Language",
       actual: "EN",
@@ -145,7 +145,7 @@ export const homeCopy: Record<HomeLocale, HomeCopy> = {
     metadata: {
       title: "Hunter Solutions Tech | An AI workforce that works with your team",
       description:
-        "That is how a digital workforce is built: agents that connect to your systems and do the work nobody in your company is doing today. AI-native consultancy in Colombia.",
+        "Agents that connect to your systems and, supervised by your people, do the work nobody in your company is doing today. AI-native consultancy in Colombia.",
     },
   },
 }
