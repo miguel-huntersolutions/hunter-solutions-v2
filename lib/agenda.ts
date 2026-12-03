@@ -27,6 +27,7 @@ export type SolicitudLead = {
   reto?: string
   mensaje: string
   origen: "chat-home"
+  idioma: Idioma
   consentimiento: true
 }
 
@@ -156,6 +157,7 @@ export function avanzar(estado: EstadoAgenda, entrada: string): Resultado {
           ...(estado.reto ? { reto: estado.reto.slice(0, 1000) } : {}),
           mensaje: partes.join(" "),
           origen: "chat-home",
+          idioma: estado.idioma,
           consentimiento: true,
         },
       }

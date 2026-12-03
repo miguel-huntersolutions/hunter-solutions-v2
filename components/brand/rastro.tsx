@@ -16,7 +16,7 @@ import { tokens } from "@/design/tokens"
  *    cualquier PNG y escala sin perder el borde duro.
  */
 
-const PALETA = {
+export const PALETA = {
   o: tokens.color.ink, //      contorno
   d: "#24345a", //             oreja y sombra (--color-navy-600)
   f: tokens.color.slate, //    pelaje
@@ -31,7 +31,7 @@ const PALETA = {
  * Cada estado es una rejilla de 16 por 16. Un punto es transparente; cualquier
  * otra letra es una clave de PALETA. Se leen mejor en monoespaciada.
  */
-const SPRITES = {
+export const SPRITES = {
   /** Quieto. No pide nada. Es el estado por defecto en el sitio. */
   reposo: [
     "................",

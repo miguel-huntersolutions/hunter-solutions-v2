@@ -53,6 +53,7 @@ describe("flujo de agendamiento", () => {
       reto: "Se me pierden facturas por cobrar.",
       mensaje: "WhatsApp: +57 300 123 4567. Idioma: es. Solicitado desde el chat de la home.",
       origen: "chat-home",
+      idioma: "es",
       consentimiento: true,
     })
   })
