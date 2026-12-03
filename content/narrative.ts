@@ -16,13 +16,14 @@ export const sectors: string[] = ["Salud", "Alimentos", "Legal", "Comercial", "A
 
 export const positioning: Positioning = {
   // La frase de entrada de la home: Hunter presenta su fuerza laboral IA (decía
-  // "Personas IA" hasta el 2026-12-02) y el apoyo explica cómo se arma. Vive
+  // "Personas IA" hasta el 2026-12-02) y el apoyo dice qué hace, sin repetir
+  // "fuerza laboral" justo debajo del titular. Vive
   // aquí una sola vez: la leen la home, la metadata, la imagen OG, llms.txt y
   // el corpus de los agentes. La versión en inglés está en content/home.ts.
   h1: "Fuerza laboral IA que trabaja con su equipo.",
   h1Lineas: ["Fuerza laboral IA que", "trabaja con su equipo."],
   apoyo:
-    "Así se arma una fuerza laboral digital: agentes que se conectan a sus sistemas y hacen, con supervisión de su gente, el trabajo que hoy nadie hace en su empresa.",
+    "Agentes que se conectan a sus sistemas y hacen, con supervisión de su gente, el trabajo que hoy nadie hace en su empresa.",
   invitacion: "Cuéntele su reto al Agente de Diagnóstico y sepa por dónde empezar.",
   nuevosTitulo: "Nuevos como marca, no en oficio",
   nuevosArgumento:
