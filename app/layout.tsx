@@ -1,13 +1,19 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { JetBrains_Mono, Open_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import { SITE_URL } from '@/lib/seo'
 import { CookieNotice } from '@/components/layout/cookie-notice'
 import { OrgJsonLd } from '@/components/seo/org-jsonld'
 import './globals.css'
 
-const openSans = Open_Sans({
-  subsets: ['latin'],
+// Las fuentes se sirven desde el proyecto (paquetes de Fontsource, licencia OFL)
+// y no desde Google Fonts: el build de producción falló varias veces al bajarlas
+// con la caché restaurada ("next/font/google queries have exactly one entry").
+// Son los mismos archivos que entregaba Google, sin depender de la red al compilar.
+const openSans = localFont({
+  src: '../node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2',
+  weight: '300 800',
+  style: 'normal',
   variable: '--font-open-sans',
   display: 'swap',
 })
@@ -18,9 +24,11 @@ const openSans = Open_Sans({
  * actualizado. Solo pesa en titulares, etiquetas y cifras, nunca en texto
  * corrido, y con el subconjunto latino.
  */
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['700', '800'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: '../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: '../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-jetbrains',
   display: 'swap',
 })
