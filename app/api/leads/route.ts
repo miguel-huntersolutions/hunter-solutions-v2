@@ -2,6 +2,7 @@ import { z } from "zod"
 import { Resend } from "resend"
 import { getClientIp, rateLimit } from "@/lib/agents/runtime"
 import { guardarRespaldo } from "@/lib/leads-respaldo"
+import { remitente } from "@/lib/remitente"
 
 /**
  * API de leads (E12). Valida, exige consentimiento explícito (Ley 1581 de 2012)
@@ -130,17 +131,7 @@ async function sendLeadEmail(lead: LeadPayload): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.LEADS_TO_EMAIL
 
-  // Remitente en el dominio verificado en Resend: contacto.huntersolutions.tech.
-  // Solo respetamos LEADS_FROM_EMAIL si apunta a ese subdominio verificado; de lo
-  // contrario usamos el remitente por defecto para evitar el 403 de dominio no verificado.
-  const DEFAULT_FROM = "HST Diagnóstico <diagnostico@contacto.huntersolutions.tech>"
-  // endsWith y no includes: "algo@contacto.huntersolutions.tech.otrodominio.com"
-  // contiene el subdominio verificado pero no pertenece a él. Se compara sobre la
-  // dirección sola, porque el valor puede venir como "Nombre <correo@dominio>".
-  const VERIFIED_DOMAIN = "@contacto.huntersolutions.tech"
-  const envFrom = process.env.LEADS_FROM_EMAIL?.trim()
-  const address = envFrom?.replace(/^.*<|>$/g, "")
-  const from = envFrom && address?.endsWith(VERIFIED_DOMAIN) ? envFrom : DEFAULT_FROM
+  const from = remitente(process.env.LEADS_FROM_EMAIL)
 
   if (!apiKey || !to) {
     console.warn("[leads] RESEND_API_KEY o LEADS_TO_EMAIL sin configurar; no se envía correo.")
